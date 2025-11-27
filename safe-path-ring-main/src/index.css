@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Women Safety Analytics Design System - Emergency & Trust Focused */
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    /* Emergency Red - Primary safety color */
+    --primary: 0 71% 51%;
+    --primary-foreground: 0 0% 98%;
+
+    /* Soft Rose - Secondary supportive color */
+    --secondary: 343 82% 95%;
+    --secondary-foreground: 343 71% 15%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Trust Blue - Accent for reliability */
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Success Green - Connected/Safe status */
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 98%;
+
+    /* Warning Orange - Alert status */
+    --warning: 25 95% 53%;
+    --warning-foreground: 0 0% 9%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 71% 51%;
+
+    --radius: 0.75rem;
+
+    /* Safety-focused gradients */
+    --gradient-emergency: linear-gradient(135deg, hsl(0 71% 51%), hsl(343 75% 55%));
+    --gradient-safe: linear-gradient(135deg, hsl(160 84% 39%), hsl(142 76% 36%));
+    --gradient-trust: linear-gradient(135deg, hsl(217 91% 60%), hsl(239 84% 67%));
+    --gradient-hero: linear-gradient(135deg, hsl(343 82% 95%), hsl(0 0% 100%));
+
+    /* Emergency shadows */
+    --shadow-emergency: 0 10px 30px -10px hsl(0 71% 51% / 0.3);
+    --shadow-safe: 0 10px 30px -10px hsl(160 84% 39% / 0.2);
+    --shadow-glow: 0 0 40px hsl(0 71% 51% / 0.1);
+
+    /* Smooth transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 71% 51%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 343 20% 15%;
+    --secondary-foreground: 343 82% 85%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 75% 42%;
+    --destructive-foreground: 0 0% 98%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 98%;
+
+    --warning: 25 95% 53%;
+    --warning-foreground: 0 0% 9%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 71% 51%;
+
+    --gradient-emergency: linear-gradient(135deg, hsl(0 71% 51%), hsl(343 65% 45%));
+    --gradient-safe: linear-gradient(135deg, hsl(160 84% 39%), hsl(142 76% 36%));
+    --gradient-trust: linear-gradient(135deg, hsl(217 91% 60%), hsl(239 84% 67%));
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 9%), hsl(343 20% 15%));
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prashant Sir's Professional Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Use Inter font family -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Enable smooth scrolling for navigation links */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Lighter, professional slate background */
+            color: #1f2937; /* Darker gray text */
+        }
+        /* Custom CSS using Indigo */
+        .section-heading {
+            border-left: 6px solid #4f46e5; /* Indigo 600 */
+            padding-left: 1rem;
+            transition: all 0.3s ease-in-out; 
+        }
+        .btn-primary {
+            transition: all 0.2s ease-in-out; 
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px); /* Slight lift on hover */
+            box-shadow: 0 8px 15px -3px rgba(79, 70, 229, 0.4); /* Indigo shadow on hover */
+        }
+        /* Custom ring style for the profile picture */
+        .profile-ring {
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.2), 0 6px 10px -4px rgba(0, 0, 0, 0.1); 
+        }
+        /* Keyframe for subtle pulse animation on visitor count */
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 2s infinite ease-in-out;
+        }
+        /* Transition for the contact form message */
+        #contact-message {
+            transition: all 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-900">Prashant Sir</h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#profile" class="text-gray-600 hover:text-indigo-600 transition duration-200">Profile</a>
+                <a href="#skills" class="text-gray-600 hover:text-indigo-600 transition duration-200">Skills & Courses</a>
+                <a href="#notes" class="text-gray-600 hover:text-indigo-600 transition duration-200">Notes</a>
+                <a href="#contact" class="text-white bg-indigo-600 px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-200">Contact</a>
+            </nav>
+            <div class="md:hidden">
+                <!-- Mobile Menu Icon placeholder -->
+                <i data-lucide="menu" class="w-6 h-6 text-gray-600"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Visitor Counter Section (Always Visible) -->
+        <section class="mb-10 text-center bg-indigo-50 border border-indigo-200 p-4 rounded-xl shadow-inner max-w-sm mx-auto">
+            <p class="text-sm font-semibold text-indigo-700 flex items-center justify-center">
+                <i data-lucide="eye" class="w-4 h-4 mr-2 text-indigo-700"></i>
+                Total Visitors: <span id="visitor-count" class="ml-2 text-xl font-extrabold text-indigo-800 animate-pulse-subtle">0</span>
+            </p>
+            <p id="auth-status" class="text-xs text-gray-500 mt-1"></p>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="grid md:grid-cols-3 gap-10 mb-20 items-center bg-white p-8 rounded-2xl shadow-xl">
+            <div class="md:col-span-2 space-y-4">
+                <p class="text-lg font-semibold text-indigo-600">Welcome to My Professional Space</p>
+                <h2 class="text-5xl font-extrabold text-gray-900 leading-tight">I'm Prashant Sir, <span class="text-indigo-600">Educator & Mentor.</span></h2>
+                <p class="text-gray-600 text-lg">
+                    With over a decade of experience, I am dedicated to simplifying complex concepts and empowering students to achieve academic excellence. My focus areas include core engineering principles and advanced programming techniques.
+                </p>
+                <div class="flex space-x-4 pt-4">
+                    <a href="#contact" class="btn-primary bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg shadow-indigo-200 hover:bg-indigo-700 flex items-center">
+                        <i data-lucide="mail" class="w-5 h-5 mr-2"></i> Get in Touch
+                    </a>
+                    <a href="#notes" class="btn-primary bg-white text-gray-700 border border-gray-300 font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-gray-50 flex items-center">
+                        <i data-lucide="book-open" class="w-5 h-5 mr-2"></i> View Notes
+                    </a>
+                </div>
+            </div>
+            <div class="md:col-span-1 flex justify-center">
+                <!-- Profile Picture: REPLACE the 'src' value below with the actual URL of Prashant Sir's photo -->
+                <img src="https://placehold.co/256x256/1e40af/ffffff/png?text=Prashant+Sir" 
+                     alt="Prashant Sir's Profile Picture"
+                     class="w-64 h-64 object-cover rounded-full shadow-2xl ring-4 ring-offset-4 ring-indigo-600/50 profile-ring transition duration-500 hover:ring-8" 
+                     onerror="this.onerror=null;this.src='https://placehold.co/256x256/6b7280/ffffff?text=Image+Error';">
+            </div>
+        </section>
+
+        <!-- Skills and Courses Section -->
+        <section id="skills" class="py-12 mb-20">
+            <h3 class="text-3xl font-bold mb-10 section-heading text-gray-900">Skills & Courses I Teach</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Courses Taught -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 transition duration-300 hover:shadow-2xl">
+                    <div class="flex items-center text-xl font-bold text-indigo-700 mb-4">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 mr-2"></i>
+                        Core Subjects & Courses
+                    </div>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="p-3 bg-gray-50 rounded-lg flex justify-between items-center border border-gray-200 transition duration-200 hover:bg-indigo-50 hover:border-indigo-200">
+                            <span>Data Structures & Algorithms (DSA)</span><span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">B.Tech Core</span>
+                        </li>
+                        <li class="p-3 bg-gray-50 rounded-lg flex justify-between items-center border border-gray-200 transition duration-200 hover:bg-indigo-50 hover:border-indigo-200">
+                            <span>Operating Systems (OS)</span><span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">Advanced</span>
+                        </li>
+                        <li class="p-3 bg-gray-50 rounded-lg flex justify-between items-center border border-gray-200 transition duration-200 hover:bg-indigo-50 hover:border-indigo-200">
+                            <span>Object-Oriented Programming (OOP)</span><span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">Foundation</span>
+                        </li>
+                        <li class="p-3 bg-gray-50 rounded-lg flex justify-between items-center border border-gray-200 transition duration-200 hover:bg-indigo-50 hover:border-indigo-200">
+                            <span>Database Management Systems (DBMS)</span><span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">Core</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Technical Skills -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 transition duration-300 hover:shadow-2xl">
+                    <div class="flex items-center text-xl font-bold text-indigo-700 mb-4">
+                        <i data-lucide="code" class="w-6 h-6 mr-2"></i>
+                        Technical Skills
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-100 text-blue-700 text-sm font-medium px-3 py-1 rounded-full transition duration-150 hover:bg-blue-200 cursor-default">C++</span>
+                        <span class="bg-blue-100 text-blue-700 text-sm font-medium px-3 py-1 rounded-full transition duration-150 hover:bg-blue-200 cursor-default">Java</span>
+                        <span class="bg-blue-100 text-blue-700 text-sm font-medium px-3 py-1 rounded-full transition duration-150 hover:bg-blue-200 cursor-default">Python</span>
+                        <span class="bg-blue-100 text-blue-700 text-sm font-medium px-3 py-1 rounded-full transition duration-150 hover:bg-blue-200 cursor-default">SQL</span>
+                        <span class="bg-blue-100 text-blue-700 text-sm font-medium px-3 py-1 rounded-full transition duration-150 hover:bg-blue-200 cursor-default">Linux</span>
+                        <span class="bg-blue-100 text-blue-700 text-sm font-medium px-3 py-1 rounded-full transition duration-150 hover:bg-blue-200 cursor-default">Git/Version Control</span>
+                        <span class="bg-blue-100 text-blue-700 text-sm font-medium px-3 py-1 rounded-full transition duration-150 hover:bg-blue-200 cursor-default">Cloud Computing Basics</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notes Section -->
+        <section id="notes" class="py-12 mb-20">
+            <h3 class="text-3xl font-bold mb-10 section-heading text-gray-900">Subject Notes & Resources</h3>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Note Card 1: DSA -->
+                <div class="bg-white p-5 rounded-xl shadow-md hover:shadow-lg transition duration-300 border border-gray-100 flex flex-col hover:scale-[1.02]">
+                    <i data-lucide="layout-list" class="w-8 h-8 text-indigo-600 mb-3"></i>
+                    <h4 class="font-semibold text-xl mb-2 text-gray-800">DSA - Complete Set</h4>
+                    <p class="text-sm text-gray-600 mb-4 flex-grow">Detailed notes on sorting, searching, trees, and graphs.</p>
+                    <a href="#" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium flex items-center mt-auto">
+                        Access Resources <i data-lucide="arrow-right" class="w-4 h-4 ml-1 transition duration-200 group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+                <!-- Note Card 2: OS -->
+                <div class="bg-white p-5 rounded-xl shadow-md hover:shadow-lg transition duration-300 border border-gray-100 flex flex-col hover:scale-[1.02]">
+                    <i data-lucide="cpu" class="w-8 h-8 text-indigo-600 mb-3"></i>
+                    <h4 class="font-semibold text-xl mb-2 text-gray-800">Operating Systems</h4>
+                    <p class="text-sm text-gray-600 mb-4 flex-grow">Process management, deadlocks, and memory allocation explained.</p>
+                    <a href="#" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium flex items-center mt-auto">
+                        Access Resources <i data-lucide="arrow-right" class="w-4 h-4 ml-1 transition duration-200 group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+                <!-- Note Card 3: OOP -->
+                <div class="bg-white p-5 rounded-xl shadow-md hover:shadow-lg transition duration-300 border border-gray-100 flex flex-col hover:scale-[1.02]">
+                    <i data-lucide="lock" class="w-8 h-8 text-indigo-600 mb-3"></i>
+                    <h4 class="font-semibold text-xl mb-2 text-gray-800">OOP with C++</h4>
+                    <p class="text-sm text-gray-600 mb-4 flex-grow">Concepts of Inheritance, Polymorphism, and Encapsulation.</p>
+                    <a href="#" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium flex items-center mt-auto">
+                        Access Resources <i data-lucide="arrow-right" class="w-4 h-4 ml-1 transition duration-200 group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+                <!-- Note Card 4: DBMS -->
+                <div class="bg-white p-5 rounded-xl shadow-md hover:shadow-lg transition duration-300 border border-gray-100 flex flex-col hover:scale-[1.02]">
+                    <i data-lucide="database" class="w-8 h-8 text-indigo-600 mb-3"></i>
+                    <h4 class="font-semibold text-xl mb-2 text-gray-800">DBMS & SQL</h4>
+                    <p class="text-sm text-gray-600 mb-4 flex-grow">Normalization, Transactions, and advanced SQL queries.</p>
+                    <a href="#" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium flex items-center mt-auto">
+                        Access Resources <i data-lucide="arrow-right" class="w-4 h-4 ml-1 transition duration-200 group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section id="contact" class="py-12 mb-16 bg-white p-8 rounded-2xl shadow-2xl border-t-4 border-indigo-600">
+            <h3 class="text-3xl font-bold mb-4 section-heading text-gray-900">Contact Prashant Sir</h3>
+            <p class="text-gray-600 mb-8">Have a question or need personalized assistance? Fill out the form below to connect.</p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Contact Details -->
+                <div class="space-y-6">
+                    <h4 class="text-xl font-semibold text-gray-700 mb-4">Direct Details</h4>
+                    <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg transition duration-200 hover:bg-indigo-50 border border-gray-100">
+                        <i data-lucide="mail" class="w-6 h-6 text-indigo-600 mt-1"></i>
+                        <div>
+                            <p class="font-medium text-gray-900">Email</p>
+                            <p class="text-gray-600">abc@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg transition duration-200 hover:bg-indigo-50 border border-gray-100">
+                        <i data-lucide="phone" class="w-6 h-6 text-indigo-600 mt-1"></i>
+                        <div>
+                            <p class="font-medium text-gray-900">Phone/WhatsApp</p>
+                            <p class="text-gray-600">9xxxxxxx</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg transition duration-200 hover:bg-indigo-50 border border-gray-100">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-indigo-600 mt-1"></i>
+                        <div>
+                            <p class="font-medium text-gray-900">Office Location</p>
+                            <p class="text-gray-600">Hinjewadi, Pune</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div>
+                    <form id="contact-form" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Your Full Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Your Email Address</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                        </div>
+                        <div>
+                            <label for="whatsapp" class="block text-sm font-medium text-gray-700 mb-1">WhatsApp Number</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" placeholder="e.g. +91 9876543210" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Your Message</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full bg-indigo-600 text-white font-bold py-3 rounded-lg shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition duration-200 flex items-center justify-center">
+                            <i data-lucide="send" class="w-5 h-5 mr-2"></i> Send Request
+                        </button>
+                        <div id="contact-message" class="text-sm mt-3 p-3 rounded-lg hidden transition duration-300"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; <span id="current-year"></span> Prashant Sir Portfolio. Dedicated to Technical Education.</p>
+            <p class="text-sm text-gray-400 mt-2">All rights reserved. Education for the Future.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK Imports (The logic remains the same) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, onSnapshot, runTransaction, setDoc, getDoc, collection, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Set log level to debug for development visibility
+        setLogLevel('Debug');
+
+        // Global variables provided by the environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // Firestore Path for the public visitor count document
+        const COUNTER_DOC_PATH = `artifacts/${appId}/public/data/prashant-sir-profile-visitors`;
+
+        let db;
+        let auth;
+        let userId = null;
+
+        /**
+         * Generates a unique, non-identifiable user ID based on a session token.
+         * @returns {string} - A short, pseudo-unique session ID.
+         */
+        const getSessionId = () => {
+            let sessionId = sessionStorage.getItem('prashant_sir_session_id');
+            if (!sessionId) {
+                sessionId = crypto.randomUUID();
+                sessionStorage.setItem('prashant_sir_session_id', sessionId);
+            }
+            return sessionId.substring(0, 8); // Use a short string for simplicity
+        };
+
+        // --- FIREBASE INITIALIZATION AND AUTHENTICATION ---
+
+        async function initializeFirebase() {
+            if (!firebaseConfig) {
+                console.error("Firebase config is missing. Cannot initialize Firestore.");
+                document.getElementById('auth-status').textContent = "Database offline (Config Missing).";
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Authentication
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                    document.getElementById('auth-status').textContent = "Auth: Custom Token Used.";
+                } else {
+                    await signInAnonymously(auth);
+                    document.getElementById('auth-status').textContent = "Auth: Signed in Anonymously.";
+                }
+
+                // Wait for auth state change to get the final userId
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        console.log("Authenticated with UID:", userId);
+                        // Start real-time visitor count listener once authenticated
+                        setupVisitorCountListener();
+                    } else {
+                        userId = getSessionId(); // Use session ID as a fallback pseudo-user ID
+                        console.log("No Firebase user found. Using session ID:", userId);
+                        setupVisitorCountListener();
+                    }
+                });
+
+            } catch (error) {
+                console.error("Error initializing or authenticating Firebase:", error);
+                document.getElementById('auth-status').textContent = `Auth Error: ${error.message}`;
+            }
+        }
+
+        // --- VISITOR COUNT LOGIC (PUBLIC DATA) ---
+
+        /**
+         * Checks if the user is a new visitor and updates the counter using a transaction.
+         */
+        const checkAndIncrementVisitorCount = async () => {
+            const hasVisited = sessionStorage.getItem('prashant_sir_visited');
+            if (hasVisited) {
+                console.log("Visitor count already incremented for this session.");
+                return;
+            }
+
+            const counterRef = doc(db, COUNTER_DOC_PATH, 'counter-doc');
+
+            try {
+                // Firebase Transaction: ensures atomicity (the whole operation succeeds or fails)
+                await runTransaction(db, async (transaction) => {
+                    const docSnap = await transaction.get(counterRef);
+
+                    if (!docSnap.exists()) {
+                        console.log("Counter document does not exist. Creating it now.");
+                        // Initialize count to 1
+                        transaction.set(counterRef, { count: 1 });
+                    } else {
+                        // Increment the existing count
+                        const newCount = (docSnap.data().count || 0) + 1;
+                        transaction.update(counterRef, { count: newCount });
+                    }
+
+                    // Set flag only upon successful transaction
+                    sessionStorage.setItem('prashant_sir_visited', 'true');
+                    console.log("Visitor count successfully incremented.");
+                });
+            } catch (e) {
+                console.error("Transaction failed to increment visitor count: ", e);
+                sessionStorage.removeItem('prashant_sir_visited');
+            }
+        };
+
+        /**
+         * Sets up a real-time listener (onSnapshot) for the visitor count.
+         */
+        const setupVisitorCountListener = () => {
+            const counterRef = doc(db, COUNTER_DOC_PATH, 'counter-doc');
+            const countElement = document.getElementById('visitor-count');
+
+            onSnapshot(counterRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const count = docSnap.data().count || 0;
+                    countElement.textContent = count.toLocaleString(); // Display the count
+                } else {
+                    countElement.textContent = "0";
+                    checkAndIncrementVisitorCount();
+                }
+            }, (error) => {
+                console.error("Error listening to visitor count:", error);
+                countElement.textContent = "Error";
+            });
+
+            // Call the check/increment function when the listener is set up
+            checkAndIncrementVisitorCount();
+        };
+
+        // --- CONTACT FORM HANDLER ---
+
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const form = e.target;
+            const name = form.name.value;
+            const email = form.email.value;
+            const whatsapp = form.whatsapp.value;
+            const message = form.message.value;
+            const statusDiv = document.getElementById('contact-message');
+
+            // Initial loading state
+            statusDiv.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-green-100', 'text-green-700');
+            statusDiv.classList.add('bg-indigo-100', 'text-indigo-700');
+            statusDiv.textContent = 'Sending request... Please wait.';
+
+            try {
+                if (!db || !userId) {
+                    throw new Error("Database not initialized or user not authenticated.");
+                }
+
+                const submissionData = {
+                    name,
+                    email,
+                    whatsapp,
+                    message,
+                    timestamp: new Date().toISOString(),
+                    status: 'PENDING_CONTACT',
+                    userId: userId,
+                };
+
+                // Store submission publicly for ease of canvas testing, though should be secured in a real app
+                const CONTACT_COLLECTION_PATH = `artifacts/${appId}/public/data/prashant_sir_contacts`;
+                const contactColRef = collection(db, CONTACT_COLLECTION_PATH);
+                
+                // Use email as doc ID for easy lookup and to prevent duplicates per email
+                await setDoc(doc(contactColRef, email.toLowerCase().replace(/[^a-z0-9]/g, '-')), submissionData);
+
+                // Success state
+                statusDiv.classList.remove('bg-indigo-100', 'text-indigo-700');
+                statusDiv.classList.add('bg-green-100', 'text-green-700');
+                statusDiv.textContent = 'Thank you! Your request has been received. Prashant Sir will contact you shortly.';
+                
+                form.reset(); // Clear the form on success
+
+            } catch (error) {
+                console.error("Submission failed:", error);
+                // Error state
+                statusDiv.classList.remove('bg-indigo-100', 'text-indigo-700', 'bg-green-100', 'text-green-700');
+                statusDiv.classList.add('bg-red-100', 'text-red-700');
+                statusDiv.textContent = `Error submitting form: ${error.message}. Please try again.`;
+            } finally {
+                // Ensure the status message is visible
+                statusDiv.classList.remove('hidden');
+            }
+        });
+
+
+        // --- APPLICATION STARTUP ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide icons
+            lucide.createIcons();
+            // Set current year in the footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            // Initialize Firebase and start the process
+            initializeFirebase();
+        });
+
+    </script>
+</body>
+</html>
