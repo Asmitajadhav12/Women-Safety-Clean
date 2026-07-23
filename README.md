@@ -192,7 +192,6 @@ python app.py
 <img width="1243" height="804" alt="image" src="https://github.com/user-attachments/assets/4f97e223-3b75-469d-b694-31721fdc4919" />
 
 
-Example:
 
 ---
 
